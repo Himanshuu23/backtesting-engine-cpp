@@ -1,14 +1,6 @@
 # C++ Backtesting Engine
 
-Active development!
-
-Feel free to explore, but this code base is usable at the moment.
-
-## About The Project
-
-I'm developing a high-performance C++ backtesting engine designed to analyze financial data and evaluate multiple trading strategies at scale — and to take the winners live.
-
-[![Build](https://github.com/mccaffers/backtesting-engine-cpp/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/mccaffers/backtesting-engine-cpp/actions/workflows/build.yml) [![Bugs](https://sonarcloud.io/api/project_badges/measure?project=mccaffers_backtesting-engine-cpp&metric=bugs)](https://sonarcloud.io/summary/new_code?id=mccaffers_backtesting-engine-cpp) [![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=mccaffers_backtesting-engine-cpp&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=mccaffers_backtesting-engine-cpp) [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=mccaffers_backtesting-engine-cpp&metric=coverage)](https://sonarcloud.io/summary/new_code?id=mccaffers_backtesting-engine-cpp)
+A high-performance C++ backtesting engine designed to analyze financial data and evaluate multiple trading strategies at scale — and to take the winners live.
 
 The engine is C++23 (modules, `import std;`) and one binary with eight subcommands:
 
@@ -24,36 +16,3 @@ The engine is C++23 (modules, `import std;`) and one binary with eight subcomman
 I'm extracting results and creating various graphs for trend analyses using SciPy for calculations and Plotly for visualization.
 
 ![alt text](documents/images/random-indices-sp500-variable.svg)
-
-*Read more results on https://mccaffers.com/quantitative_analysis/randomly_trading/*
-
-## Documentation
-
-| Document | Contents |
-| --- | --- |
-| [QUICKSTART.md](QUICKSTART.md) | Building the engine and using each subcommand |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | How it fits together — data flow, queue design, live order path (Mermaid diagrams) |
-| [ENVIRONMENT.md](ENVIRONMENT.md) | Every environment variable, per command, with defaults |
-| [REQUIREMENTS.md](REQUIREMENTS.md) | Toolchain, system libraries, vendored dependencies, runtime services |
-
-## Quick start
-
-```bash
-git clone --recurse-submodules https://github.com/mccaffers/backtesting-engine-cpp
-cd backtesting-engine-cpp
-
-bash ./scripts/build.sh    # CMake + Ninja + Clang/libc++ (see REQUIREMENTS.md for the toolchain)
-bash ./scripts/test.sh     # Catch2 tests via ctest
-
-# with Redis, QuestDB, and Elasticsearch running (see QUICKSTART.md):
-./build/BacktestingEngine load random    # queue a sweep
-./build/BacktestingEngine run localhost  # drain and backtest
-```
-
-## Contributing
-
-This is an active solo experiment, so I'm not accepting pull requests right now, but please fork freely and use [GitHub Issues](https://github.com/mccaffers/backtesting-engine-cpp/issues) for bugs, questions, and ideas. See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
-
-## License
-
-[MIT](https://choosealicense.com/licenses/mit/)
